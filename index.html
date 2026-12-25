@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS 1.6 CLASSIC BOT ARENA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"></div>
+
+<div id="hud" hidden>
+  <div id="top"><b id="rScore" class="red"></b> <span id="timer"></span> <b id="bScore" class="blue"></b><div id="points"></div><div id="wins"></div></div>
+  <canvas id="radar" width="136" height="104"></canvas>
+  <div id="feed"></div>
+  <div id="cross"></div>
+  <div id="msg"></div>
+  <div id="hurt"></div>
+  <div id="stats">
+    <div>✚ <span id="hp"></span><i><u id="hpBar"></u></i></div>
+    <div>⚡ <span id="stam"></span><i><u id="stBar"></u></i></div>
+    <div id="ammo"></div>
+  </div>
+  <table id="board" hidden></table>
+</div>
+
+<section id="menu" class="screen">
+  <h1>CS 1.6<small>CLASSIC BOT ARENA</small></h1>
+  <nav>
+    <button id="play">PLAY</button>
+    <button data-go="setup">BOT MATCH</button>
+    <button data-go="settings">SETTINGS</button>
+    <button data-go="about">ABOUT</button>
+  </nav>
+</section>
+
+<section id="setup" class="screen" hidden><div class="panel">
+  <h2>Bot match</h2>
+  <label>Difficulty <select id="diff"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Hard</option></select></label>
+  <label>Map <select id="map"><option value="0">Dust Outpost</option><option value="1">Sun Market</option></select></label>
+  <label>Team <select id="team"><option value="0">RED</option><option value="1">BLUE</option></select></label>
+  <button id="start">Start match</button><button data-go="menu">Back</button>
+</div></section>
+
+<section id="settings" class="screen" hidden><div class="panel">
+  <h2>Settings</h2>
+  <label>Mouse sensitivity <input id="sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+  <label>Sound volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+  <label>Field of view <input id="fov" type="range" min="65" max="100" step="1" value="78"></label>
+  <label>Round wins to take the match <select id="wins2"><option>2</option><option selected>3</option><option>5</option></select></label>
+  <button data-go="menu">Save and return</button>
+</div></section>
+
+<section id="about" class="screen" hidden><div class="panel">
+  <h2>About</h2>
+  <p>An original, unofficial retro arena shooter. It is not affiliated with Valve and uses none of its files.</p>
+  <p>Stand near points A, B and C to capture them. Held points earn score. First team to 100, or ahead when time runs out, wins the round.</p>
+  <p><b>WASD</b> move, <b>Mouse</b> look, <b>Left click</b> blaster, <b>Right click</b> charged bolt, <b>R</b> recharge, <b>Space</b> jump, <b>Shift</b> sprint, <b>Tab</b> scoreboard, <b>Esc</b> pause.</p>
+  <button data-go="menu">Back</button>
+</div></section>
+
+<section id="pause" class="screen" hidden><div class="panel">
+  <h2 id="pauseTitle">Paused</h2>
+  <p id="pauseNote">WASD move, Space jump, Shift sprint, R recharge, Tab scores.</p>
+  <button id="resume">Resume</button><button id="quit">Quit to menu</button>
+</div></section>
+
+<section id="end" class="screen" hidden><div class="panel">
+  <h2 id="endTitle"></h2>
+  <table id="endBoard"></table>
+  <button id="again">Play again</button><button data-go="menu">Main menu</button>
+</div></section>
+
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
